@@ -1,0 +1,58 @@
+body {
+    background: linear-gradient(135deg, #ffe6f2, #e3f0ff, #fff5d8);
+    background-size: 400% 400%;
+    animation: animeBg 12s ease infinite;
+    font-family: 'Poppins', sans-serif;
+    padding: 40px;
+}
+
+@keyframes animeBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+
+.container {
+	background: rgba(255, 255, 255, 0.7);
+	backdrop-filter: blur(6px);
+	padding: 25px;
+	max-width: 900px;
+	margin: auto;
+	border-radius: 18px;
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+	font-weight: 700;
+	color: #ff69b4;
+	text-shadow: 1px 1px 3px rgba(255, 100, 150, 0.3);
+}
+
+.card {
+	background: rgba(255, 255, 255, 0.85);
+	border-radius: 16px;
+	padding: 15px;
+	margin: 12px 0;
+	border-left: 6px solid #ff94d6;
+	transition: 0.2s;
+}
+
+.card:hover {
+	transform: scale(1.02);
+}
+
+.category-btn {
+	background: #ff7ac8;
+	color: white;
+	border: none;
+	padding: 8px 15px;
+	border-radius: 12px;
+	cursor: pointer;
+	transition: 0.2s;
+}
+
+.category-btn:hover {
+	background: #ff54b3;
+}

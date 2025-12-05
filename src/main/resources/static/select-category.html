@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chọn danh mục</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f2, #e3f0ff, #fff5d8);
+            background-size: 400% 400%;
+            animation: animeBg 12s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            padding: 40px;
+        }
+
+        @keyframes animeBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #ff5cad;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .category {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 6px solid #ffa3d7;
+            border-radius: 12px;
+            transition: 0.25s;
+        }
+
+        .category:hover {
+            transform: scale(1.03);
+            background: #fff2fb;
+        }
+
+        a {
+            text-decoration: none;
+            color: #ff4d9b;
+            font-size: 18px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📘 Chọn một danh mục</h1>
+
+    <div id="list"></div>
+</div>
+
+<script>
+    fetch('/api/categories')
+        .then(res => res.json())
+        .then(data => {
+            let list = document.getElementById("list");
+            data.forEach(cat => {
+                list.innerHTML += `
+                    <div class="category">
+                        <a href="products-by-category.html?id=${cat.id}">${cat.name}</a>
+                    </div>
+                `;
+            });
+        });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anime Categories</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+	<div class="container">
+		<h1>🌸 Danh mục truyện tranh (Anime Vibes)</h1>
+
+		<div id="category-list"></div>
+	</div>
+
+	<script>
+    fetch("http://localhost:8080/api/categories")
+        .then(res => res.json())
+        .then(categories => {
+            let list = document.getElementById("category-list");
+            categories.forEach(cat => {
+                list.innerHTML += `
+                    <div class="card">
+                        <h2>${cat.name}</h2>
+                        <a href="products-by-category.html?id=${cat.id}">
+                            <button class="category-btn">Xem truyện ➜</button>
+                        </a>
+                    </div>
+                `;
+            });
+        });
+</script>
+
+</body>
+</html>

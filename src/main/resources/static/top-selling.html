@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Top Selling Anime Manga</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🔥 Top 10 truyện bán chạy nhất</h1>
+
+    <div id="product-list"></div>
+</div>
+
+<script>
+    fetch("http://localhost:8080/api/products/top-selling")
+        .then(res => res.json())
+        .then(products => {
+            let list = document.getElementById("product-list");
+
+            products.forEach(p => {
+                list.innerHTML += `
+                    <div class="card">
+                        <h2>${p.name}</h2>
+                        <p><b>Tác giả:</b> ${p.author}</p>
+                        <p><b>Đã bán:</b> 🔥 ${p.soldQuantity}</p>
+                    </div>
+                `;
+            });
+        });
+</script>
+
+</body>
+</html>

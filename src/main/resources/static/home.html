@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Anime Manga Home</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f2, #e3f0ff, #fff5d8);
+            background-size: 400% 400%;
+            animation: animeBg 12s ease infinite;
+
+            font-family: 'Poppins', sans-serif;
+            padding: 40px;
+        }
+
+        @keyframes animeBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff5cad;
+            text-shadow: 0 2px 4px rgba(255, 0, 128, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border-left: 6px solid #ffa3d7;
+            border-radius: 12px;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.03);
+            background: #fff2fb;
+        }
+
+        a {
+            text-decoration: none;
+            color: #ff4d9b;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .desc {
+            font-size: 14px;
+            margin-top: 6px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌸 Trang chủ Anime Manga API</h1>
+
+    <div class="menu-item">
+        <a href="categories.html">📚 Hiển thị tất cả danh mục</a>
+        <div class="desc">Xem toàn bộ danh mục truyện có trong hệ thống</div>
+    </div>
+
+    <div class="menu-item">
+        <a href="select-category.html">📘 Hiển thị sản phẩm theo từng danh mục</a>
+        <div class="desc">Chọn một danh mục để xem danh sách truyện tương ứng</div>
+    </div>
+
+    <div class="menu-item">
+        <a href="top-selling.html">🔥 Top 10 sản phẩm bán chạy nhất</a>
+        <div class="desc">Những bộ truyện có lượt bán cao nhất</div>
+    </div>
+
+    <div class="menu-item">
+        <a href="recent.html">🌟 10 truyện mới nhất (< 7 ngày)</a>
+        <div class="desc">Danh sách truyện được thêm gần đây</div>
+    </div>
+</div>
+
+</body>
+</html>
